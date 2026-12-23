@@ -1,32 +1,45 @@
-// Industry certifications and accreditations from the resume. No dates or verify links are listed
-// until they are confirmed; the two Credly-verified AWS certificates keep their year and link.
+export const credlyProfileUrl = 'https://www.credly.com/users/dhyey-desai.9a2fb37e/badges';
+
+// Industry certifications and accreditations with verified Credly badge links.
 export const accreditations = {
   AWS: [
-    { title: 'AWS Certified Generative AI Developer \u2013 Professional (AIP-C01)', institution: 'Amazon Web Services' },
-    { title: 'AWS Certified Machine Learning Engineer \u2013 Associate', institution: 'Amazon Web Services' },
-    { title: 'AWS Certified AI Practitioner', institution: 'Amazon Web Services', date: '2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/50679af5-08a1-4bc0-9fe9-80f962b9e05c' },
+    { title: 'AWS Certified Generative AI Developer \u2013 Professional (AIP-C01)', institution: 'Amazon Web Services', date: 'November 25, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/d6e5ade9-a62f-4047-961f-bd4840e11e93/public_url' },
+    { title: 'AWS Certified Machine Learning Engineer \u2013 Associate', institution: 'Amazon Web Services', date: 'November 16, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/2bec83b0-b235-4a54-853f-d08ad6b2d2e9/public_url' },
+    { title: 'AWS Certified AI Practitioner', institution: 'Amazon Web Services', date: '2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/50679af5-08a1-4bc0-9fe9-80f962b9e05c/public_url' },
     { title: 'AWS Certified Cloud Practitioner', institution: 'Amazon Web Services', date: '2025', hasVerification: true, verificationLink: 'https://www.credly.com/badges/f0d1aa9a-498e-4810-adbc-1df67bbe0e05/linked_in_profile' },
   ],
   Anthropic: [
-    { title: 'Claude Certified Architect \u2013 Professional', institution: 'Anthropic' },
-    { title: 'Claude Certified Developer \u2013 Foundations', institution: 'Anthropic' },
+    { title: 'Claude Certified Architect \u2013 Professional', institution: 'Anthropic', date: 'November 25, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/c4b2d012-11f0-40aa-8606-a855f7744412/public_url' },
+    { title: 'Claude Certified Developer \u2013 Foundations', institution: 'Anthropic', date: 'December 7, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/55c97401-1a1b-4ccc-8ff9-a311d8d21030/public_url' },
   ],
   Partner: [
-    { title: 'AWS Partner: Forward Deployed Engineer (FDE) \u2013 Validated and Advanced', institution: 'Amazon Web Services' },
+    { title: 'AWS Partner: Forward Deployed Engineer (FDE) \u2013 Advanced', institution: 'Amazon Web Services', date: 'December 7, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/ce91e3eb-0663-4b90-acfc-75234bd8368c/public_url' },
+    { title: 'AWS Partner: Forward Deployed Engineer (FDE) \u2013 Validated', institution: 'Amazon Web Services', date: 'November 19, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/94ee74bb-6401-4ea7-bfa2-bfe0629c90b1/public_url' },
+    { title: 'AWS Partner: Agentic AI Technical Learning Plan Assessment \u2013 Training Badge', institution: 'Amazon Web Services', date: 'December 7, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/6e282e3f-647c-45c3-87cc-cf2e6a860a8a/public_url' },
     { title: 'SpaceX Super Intelligence Technical Architect Accreditation', institution: 'SpaceXSI' },
     { title: 'SpaceXSI Partner Network Accreditation: Forward Deployed Engineer', institution: 'SpaceXSI' },
   ],
   Microcredentials: [
-    { title: 'Agentic AI', institution: 'Amazon Web Services' },
-    { title: 'Securing Agent Identities', institution: 'Amazon Web Services' },
-    { title: 'Data Lakehouse', institution: 'Amazon Web Services' },
-    { title: 'Data Streaming', institution: 'Amazon Web Services' },
-    { title: 'Databases for Agentic AI', institution: 'Amazon Web Services' },
+    { title: 'AWS Agentic AI Demonstrated', institution: 'Amazon Web Services', date: 'November 18, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/0aac9991-a6b1-450f-be0b-7e8e0725ba50/public_url' },
+    { title: 'AWS Securing Agent Identities Demonstrated', institution: 'Amazon Web Services', date: 'November 18, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/deadcc42-03f7-4a54-ab2b-b62042290b89/public_url' },
+    { title: 'AWS Data Lakehouse Demonstrated', institution: 'Amazon Web Services', date: 'November 17, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/9c09f196-2822-430f-be21-cbb0fc427318/public_url' },
+    { title: 'AWS Data Streaming Demonstrated', institution: 'Amazon Web Services', date: 'December 7, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/914eeb81-4962-43ee-aa55-ebe4490f7997/public_url' },
+    { title: 'AWS Databases for Agentic AI Demonstrated', institution: 'Amazon Web Services', date: 'November 18, 2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/a8a48e9e-eeef-4244-9e10-f1339b55bdff/public_url' },
   ],
 };
 
 // Within each year, certifications are shown newest first (sorted in CertificationsSection).
 export const certifications = {
+  2026: [
+    {
+      title: 'Create ML Models with BigQuery ML Skill Badge',
+      institution: 'Google Cloud',
+      date: 'December 22, 2026',
+      hasVerification: true,
+      verificationLink: 'https://www.credly.com/badges/649591ed-1ff0-4b75-9400-7bfaebe9952f/public_url',
+      badge: 'Skill Badge',
+    },
+  ],
   2024: [
     {
       title: 'Introducing Generative AI with AWS',
