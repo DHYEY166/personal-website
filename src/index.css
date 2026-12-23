@@ -394,7 +394,7 @@ img {
 
 .cert-group {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: 200px minmax(0, 1fr);
   gap: 0 32px;
   border-bottom: 1px solid var(--border);
 }
