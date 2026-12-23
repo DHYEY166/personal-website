@@ -1,25 +1,32 @@
+// Industry certifications and accreditations from the resume. No dates or verify links are listed
+// until they are confirmed; the two Credly-verified AWS certificates keep their year and link.
+export const accreditations = {
+  AWS: [
+    { title: 'AWS Certified Generative AI Developer \u2013 Professional (AIP-C01)', institution: 'Amazon Web Services' },
+    { title: 'AWS Certified Machine Learning Engineer \u2013 Associate', institution: 'Amazon Web Services' },
+    { title: 'AWS Certified AI Practitioner', institution: 'Amazon Web Services', date: '2026', hasVerification: true, verificationLink: 'https://www.credly.com/badges/50679af5-08a1-4bc0-9fe9-80f962b9e05c' },
+    { title: 'AWS Certified Cloud Practitioner', institution: 'Amazon Web Services', date: '2025', hasVerification: true, verificationLink: 'https://www.credly.com/badges/f0d1aa9a-498e-4810-adbc-1df67bbe0e05/linked_in_profile' },
+  ],
+  Anthropic: [
+    { title: 'Claude Certified Architect \u2013 Professional', institution: 'Anthropic' },
+    { title: 'Claude Certified Developer \u2013 Foundations', institution: 'Anthropic' },
+  ],
+  Partner: [
+    { title: 'AWS Partner: Forward Deployed Engineer (FDE) \u2013 Validated and Advanced', institution: 'Amazon Web Services' },
+    { title: 'SpaceX Super Intelligence Technical Architect Accreditation', institution: 'SpaceXSI' },
+    { title: 'SpaceXSI Partner Network Accreditation: Forward Deployed Engineer', institution: 'SpaceXSI' },
+  ],
+  Microcredentials: [
+    { title: 'Agentic AI', institution: 'Amazon Web Services' },
+    { title: 'Securing Agent Identities', institution: 'Amazon Web Services' },
+    { title: 'Data Lakehouse', institution: 'Amazon Web Services' },
+    { title: 'Data Streaming', institution: 'Amazon Web Services' },
+    { title: 'Databases for Agentic AI', institution: 'Amazon Web Services' },
+  ],
+};
+
 // Within each year, certifications are shown newest first (sorted in CertificationsSection).
 export const certifications = {
-  2026: [
-    {
-      title: 'AWS Certified AI Practitioner',
-      institution: 'Amazon Web Services Training and Certification',
-      date: '2026',
-      hasVerification: true,
-      verificationLink: 'https://www.credly.com/badges/50679af5-08a1-4bc0-9fe9-80f962b9e05c',
-      badge: 'Certification \u2013 Foundational',
-    }
-  ],
-  2025: [
-    {
-      title: 'AWS Certified Cloud Practitioner',
-      institution: 'Amazon Web Services Training and Certification',
-      date: '2025',
-      hasVerification: true,
-      verificationLink: 'https://www.credly.com/badges/f0d1aa9a-498e-4810-adbc-1df67bbe0e05/linked_in_profile',
-      badge: 'Certification \u2013 Foundational',
-    }
-  ],
   2024: [
     {
       title: 'Introducing Generative AI with AWS',

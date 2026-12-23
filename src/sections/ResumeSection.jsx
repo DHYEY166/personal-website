@@ -254,7 +254,7 @@ export default function ResumeSection() {
       </SectionBlock>
 
       {/* Achievements */}
-      <SectionBlock title="Achievements">
+      <SectionBlock title="Awards & Community">
         <ul style={{ paddingLeft: 20, margin: 0 }}>
           {achievements.map((achievement, i) => (
             <li key={i} style={bulletStyle}>

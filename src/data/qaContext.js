@@ -5,10 +5,10 @@
 // project, and publication) to keep each request small: Groq's free tier allows 8K tokens per
 // minute, so every token in the prompt costs visitor capacity. No API keys live in client code.
 import { contactItems } from './contactData.js';
-import { certifications } from './certificationsData.js';
+import { accreditations, certifications } from './certificationsData.js';
 import { projects } from './projectsData.js';
 import { publications } from './publicationsData.js';
-import { RESUME_PDF_PATH, education, experience, technicalSkills } from './resumeData.js';
+import { RESUME_PDF_PATH, achievements, education, experience, technicalSkills } from './resumeData.js';
 
 /**
  * `phi3` — Phi-3 style chat template (<|system|>…<|end|>); the proxy converts it to
@@ -27,29 +27,18 @@ const current = experience.find((e) => e.current);
 const certList = Object.entries(certifications)
   .sort(([a], [b]) => Number(b) - Number(a))
   .flatMap(([year, certs]) => certs.map((c) => ({ ...c, year })));
-const featuredCerts = certList.filter((c) => /^AWS Certified/.test(c.title));
-const otherCerts = certList.filter((c) => !featuredCerts.includes(c));
+const industryGroups = Object.entries(accreditations).map(
+  ([group, certs]) => `${group}: ${certs.map((c) => c.title.replace('AWS Certified ', '')).join('; ')}`,
+);
 
 const short = (s) => s.replace(/\s*\(A Coforge Company\)/, '');
 const projectLink = (p) => p.website || (p.github && p.github !== GITHUB ? p.github : '');
 
 // Projects with a full line (brief + link) in the prompt; the rest share one line with their
 // brief only (no link). The MS project is covered by its publication entry.
-const PROMPT_FEATURED = ['policy-rag', 'beacon', 'multillm'];
+const PROMPT_FEATURED = ['model-grand-prix', 'bedrock-bakeoff', 'cleanstack', 'beacon', 'onboarding-copilot', 'policy-rag', 'multillm'];
 const PROMPT_SKIP = ['ms-detection'];
-// Generic skills that add tokens without helping answers.
-const PROMPT_SKIP_SKILLS = new Set([
-  'Generative AI', 'Foundation Models', 'Statistical Modeling', 'Data Mining', 'Model Deployment',
-  'Optimization', 'Microsoft Excel', 'PowerPoint', 'Multimodal Pretraining',
-]);
-const compactSkills = (items) =>
-  items
-    .split(', ')
-    .filter((i) => !PROMPT_SKIP_SKILLS.has(i))
-    .join(', ')
-    .replace(' (prompt evaluation, citation checks, fixed-set recall tests)', ' (prompt evals, citation checks, fixed-set recall tests)');
-
-/** Compact facts block (about 1K tokens). Keep key facts; drop prose. */
+/** Compact facts block (about 1.5K tokens). Keep key facts; drop prose. */
 export const QA_CONTEXT = [
   `${NAME}, ${LOCATION}; current role is the first EXPERIENCE entry. Email ${EMAIL}; LinkedIn ${LINKEDIN}; GitHub ${GITHUB}; contact form /#contact; resume PDF ${RESUME_PDF_PATH}.`,
   `EDUCATION: ${education
@@ -66,14 +55,14 @@ export const QA_CONTEXT = [
     .map((p) => `${p.title.replace(' Using Deep Learning Techniques', '')}: ${p.brief.replace(/\.$/, '').replace(/; /g, ', ')}`)
     .join('; ')}.`,
   `PUBLICATIONS:\n${publications
-    .map((p) => `- "${p.title}" (${p.year}): ${p.statusKind === 'accepted' ? 'accepted and presented at the 4th Music Recommender Systems Workshop (MuRS 2026) at RecSys, Sept 28, 2026; NOT published' : `published in ${p.venue}`}. ${p.brief}${p.statusKind !== 'accepted' && p.links?.[0] ? ` ${p.links[0].url}` : ''}`)
+    .map((p) => `- "${p.title}"${p.year ? ` (${p.year})` : ''}: ${p.status.toLowerCase()}, ${p.venue}. ${p.brief}${p.links?.[0] ? ` ${p.links[0].url}` : ''}`)
     .join('\n')}`,
-  `SKILLS: ${technicalSkills.filter((s) => s.category !== 'Cloud').map((s) => `${s.category}: ${compactSkills(s.items)}`).join('. ')}.`,
-  `CERTIFICATIONS: ${featuredCerts.map((c) => `${c.title} (${c.year})`).join(', ')}; plus ${otherCerts.length} course certificates (Coursera, Udacity, AWS Academy, and others) listed on the site.`,
-  `ACHIEVEMENTS: 1st place Origin Weekend: IMPACT S26 (USC, Google, TIE Hub); AWS re:Invent All Builders Welcome Grant (2025), Alumni Advisor (2026); Dean's List (2023); NUS deep learning research.`,
+  `SKILLS: ${technicalSkills.map((s) => `${s.category}: ${s.items}`).join('. ')}.`,
+  `CERTIFICATIONS: ${industryGroups.join('. ')}. Plus ${certList.length} course certificates listed on the site.`,
+  `ACHIEVEMENTS: 1st place AWS re:Invent 2026 Attendee Hackathon "Prompt and Circumstance" (Model Grand Prix, 50 participants); 1st place Origin Weekend: IMPACT S26 (USC, Google, TIE Hub); AWS re:Invent All Builders Welcome Grant (2025), Alumni Advisor (2026); AWS Builder Center author, Central NJ AWS community; Dean's List (2023); NUS deep learning research.`,
 ].join('\n');
 
-const PORTFOLIO_SYSTEM = `You are ${NAME}'s portfolio assistant. Answer only from FACTS; if they don't cover it, say so. Never invent employers, dates, numbers, or links. Under 150 words; short Markdown bullets, **bold** names, no tables or headings; include relevant links from FACTS. Never call the MuRS 2026 paper published.
+const PORTFOLIO_SYSTEM = `You are ${NAME}'s portfolio assistant. Answer only from FACTS; if they don't cover it, say so. Never invent employers, dates, numbers, or links. Under 150 words; short Markdown bullets, **bold** names, no tables or headings; include relevant links from FACTS.
 
 FACTS:
 `;
@@ -135,16 +124,12 @@ He completed the USC master's in May 2026 and was a graduate teaching assistant 
     ),
 
   certifications: () =>
-    bullets(certList.map((c) => `**${c.title}**, ${c.institution} (${c.year})`)),
-
-  achievements: () =>
     bullets([
-      '**Origin Weekend: IMPACT S26**: first place (USC, Google, and TIE Hub)',
-      '**Graduate Teaching Assistant**, DSCI 551 and DSCI 351 at USC: 100+ students, weekly sections, assignment design',
-      '**AWS re:Invent**: All Builders Welcome Grant recipient (2025) and Alumni Advisor (2026)',
-      "**Dean's List** (2023)",
-      '**Deep learning research**, National University of Singapore: privacy-preserving facial analysis',
+      ...Object.entries(accreditations).map(([group, certs]) => `**${group}:** ${certs.map((c) => c.title).join('; ')}`),
+      ...certList.map((c) => `**${c.title}**, ${c.institution} (${c.year})`),
     ]),
+
+  achievements: () => bullets(achievements),
 
   contact: () => bullets([
     `**Email:** ${EMAIL}`,
@@ -159,8 +144,8 @@ He completed the USC master's in May 2026 and was a graduate teaching assistant 
 ${bullets([
   `**Experience:** ${experience.map((e) => `${e.role} at ${short(e.company)} (${e.period})`).join('; ')}`,
   `**Education:** ${education.map((e) => `${e.degree}, ${e.school}`).join('; ')}`,
-  `**Publications:** ${publications.map((p) => `${p.venue.split(',')[0]} (${p.statusKind === 'accepted' ? 'accepted and presented' : 'published'})`).join('; ')}`,
-  `**Certifications:** ${featuredCerts.map((c) => `${c.title} (${c.year})`).join(', ')}`,
+  `**Publications:** ${publications.map((p) => `${p.venue.split(',')[0]} (${p.status.toLowerCase()})`).join('; ')}`,
+  `**Certifications:** ${accreditations.AWS.map((c) => c.title.replace('AWS Certified ', '')).join(', ')} (AWS); ${accreditations.Anthropic.map((c) => c.title).join(', ')}`,
 ])}`,
 };
 
@@ -168,13 +153,13 @@ ${bullets([
 const RULES = [
   ['contact', ['contact', 'email', 'reach', 'linkedin', 'hire']],
   ['publications', ['publication', 'publish', 'paper', 'research', 'ieee', 'mdpi', 'murs', 'recsys', 'journal']],
-  ['certifications', ['certification', 'certificate', 'certified', 'aws', 'coursera', 'credential']],
+  ['certifications', ['certification', 'certificate', 'certified', 'aws', 'coursera', 'credential', 'accredit', 'anthropic', 'claude', 'spacex']],
   ['education', ['education', 'degree', 'study', 'studied', 'university', 'usc', 'master', 'masters', 'gpa', 'college', 'graduat']],
   ['current', ['current', 'now', 'momentuum', 'coforge', 'forward deployed', 'today']],
-  ['projects', ['project', 'beacon', 'multillm', 'rag assistant', 'chatdb', 'built', 'portfolio']],
+  ['projects', ['project', 'grand prix', 'bake-off', 'bakeoff', 'cleanstack', 'beacon', 'onboarding', 'multillm', 'rag assistant', 'chatdb', 'built', 'portfolio']],
   ['experience', ['experience', 'work', 'job', 'intern', 'starcycle', 'onawa', 'genpact', 'career', 'company', 'employ']],
   ['skills', ['skill', 'technolog', 'technical', 'programming', 'language', 'python', 'stack', 'tools']],
-  ['achievements', ['achievement', 'award', 'recognition', 'won', 'grant', "dean's", 'teaching']],
+  ['achievements', ['achievement', 'award', 'recognition', 'won', 'hackathon', 'grant', "dean's", 'teaching']],
   ['summary', ['summary', 'resume', 'overview', 'who is', 'about', 'background', 'tell me']],
 ];
 

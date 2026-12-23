@@ -9,7 +9,7 @@ A modern, interactive personal portfolio website showcasing Dhyey Desai's skills
 - **Skills** - Technical skills as tags, grouped by category
 - **Projects** - Featured AI/ML projects, filterable, with an accessible details dialog
 - **Publications** - Peer-reviewed papers and workshop papers
-- **Certifications** - Professional certifications (newest first)
+- **Certifications** - Industry certifications and accreditations, then course certificates (newest first)
 - **Resume** - Experience, education, projects, achievements, and a PDF download
 - **Contact** - Contact details and a Web3Forms contact form
 - **AI Chatbot** (`/chatbot`) - Q&A about Dhyey's background, answered by an LLM through a serverless route

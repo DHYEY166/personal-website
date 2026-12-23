@@ -1,90 +1,10 @@
-// Skills shown as plain tags, grouped by category.
-export const skillCategories = [
-  {
-    title: 'Programming Languages',
-    skills: [
-      { name: 'Python' },
-      { name: 'SQL' },
-      { name: 'Java' },
-      { name: 'C' },
-      { name: 'Scala' },
-    ],
-  },
-  {
-    title: 'ML & GenAI',
-    skills: [
-      { name: 'RAG' },
-      { name: 'LangGraph' },
-      { name: 'Function Calling' },
-      { name: 'Hybrid Retrieval' },
-      { name: 'BM25' },
-      { name: 'Reranking' },
-      { name: 'LLM Evaluation' },
-      { name: 'Recommender Systems' },
-      { name: 'Transformers' },
-      { name: 'CNN/RNN/LSTM' },
-      { name: 'Generative AI' },
-      { name: 'Foundation Models' },
-      { name: 'Statistical Modeling' },
-      { name: 'Data Mining' },
-    ],
-  },
-  {
-    title: 'Multimodal & NLP',
-    skills: [
-      { name: 'CV' },
-      { name: 'NLP' },
-      { name: 'NER' },
-      { name: 'Sentiment Analysis' },
-      { name: 'Multimodal Pretraining' },
-      { name: 'Text-to-SQL' },
-    ],
-  },
-  {
-    title: 'ML Engineering',
-    skills: [
-      { name: 'Model Deployment' },
-      { name: 'FastAPI' },
-      { name: 'Pydantic' },
-      { name: 'REST APIs' },
-      { name: 'Docker' },
-      { name: 'GitLab CI' },
-      { name: 'pytest' },
-      { name: 'Ruff' },
-      { name: 'Mypy' },
-      { name: 'Spark RDD' },
-      { name: 'Hadoop' },
-      { name: 'ETL' },
-      { name: 'QLoRA' },
-      { name: 'Quantization' },
-      { name: 'Optimization' },
-    ],
-  },
-  {
-    title: 'Tools & APIs',
-    skills: [
-      { name: 'Hugging Face' },
-      { name: 'Ollama' },
-      { name: 'OpenAI/Gemini API' },
-      { name: 'Cohere' },
-      { name: 'ChromaDB' },
-      { name: 'pgvector' },
-      { name: 'TensorFlow' },
-      { name: 'MongoDB' },
-      { name: 'Databricks' },
-      { name: 'Git' },
-      { name: 'Cursor' },
-      { name: 'Claude' },
-      { name: 'GitHub Copilot' },
-      { name: 'Tableau' },
-      { name: 'Microsoft Excel' },
-      { name: 'PowerPoint' },
-    ],
-  },
-  {
-    title: 'Cloud',
-    skills: [
-      { name: 'AWS (Certified AI Practitioner, Cloud Practitioner)' },
-    ],
-  },
-];
+// Skill tags are derived from the resume skills in resumeData.js so the two cannot drift apart.
+import { technicalSkills } from './resumeData.js';
+
+// Split on commas that are not inside parentheses, e.g. "AWS (Bedrock, Lambda), Docker".
+const splitSkills = (items) => items.split(/,\s*(?![^()]*\))/);
+
+export const skillCategories = technicalSkills.map(({ category, items }) => ({
+  title: category,
+  skills: splitSkills(items).map((name) => ({ name })),
+}));
