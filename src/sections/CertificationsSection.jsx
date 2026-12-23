@@ -1,6 +1,6 @@
 import { useTheme } from '../styles/useTheme';
 import { sectionStyle } from '../styles/theme';
-import { accreditations, certifications } from '../data/certificationsData';
+import { accreditations, certifications, credlyProfileUrl } from '../data/certificationsData';
 import ScrollReveal from '../components/ui/ScrollReveal';
 import SectionHeader from '../components/ui/SectionHeader';
 
@@ -21,7 +21,18 @@ export default function CertificationsSection() {
   return (
     <section id="certifications" aria-labelledby="certifications-title" style={sectionStyle}>
       <div style={{ borderTop: theme.border.default, paddingTop: 'clamp(40px, 6vw, 64px)' }}>
-        <SectionHeader id="certifications-title" kicker="CREDENTIALS" title="Certifications & Accreditations" />
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
+          <SectionHeader id="certifications-title" kicker="CREDENTIALS" title="Certifications & Accreditations" />
+          <a
+            href={credlyProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+            style={{ fontSize: 15, whiteSpace: 'nowrap' }}
+          >
+            All badges on Credly
+          </a>
+        </div>
 
         <ScrollReveal>
           <div style={{ borderTop: `2px solid ${theme.text.primary}` }}>
