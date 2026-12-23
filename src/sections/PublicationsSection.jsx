@@ -18,14 +18,7 @@ export default function PublicationsSection() {
               <li key={pub.id} style={{ borderBottom: theme.border.default }}>
                 <article style={{ padding: 'clamp(20px, 3vw, 28px) 0', maxWidth: '72ch' }}>
                   <p style={{ fontSize: 15, color: theme.text.muted, marginBottom: 8 }}>
-                    <span
-                      style={{
-                        color: pub.statusKind === 'accepted' ? theme.accent.text : theme.text.primary,
-                        fontWeight: 600,
-                      }}
-                    >
-                      {pub.statusKind === 'accepted' ? 'Accepted and presented' : 'Published'}
-                    </span>
+                    <span style={{ color: theme.text.primary, fontWeight: 600 }}>{pub.status}</span>
                     <span aria-hidden="true"> · </span>
                     <span style={{ fontStyle: 'italic' }}>{pub.venue}</span>
                   </p>
@@ -36,12 +29,6 @@ export default function PublicationsSection() {
 
                   {pub.authors && (
                     <p style={{ fontSize: 15, color: theme.text.muted, marginBottom: 8 }}>{pub.authors}</p>
-                  )}
-
-                  {pub.statusKind === 'accepted' && (
-                    <p style={{ fontSize: 15, color: theme.text.secondary, fontStyle: 'italic', marginBottom: 12 }}>
-                      {pub.status}
-                    </p>
                   )}
 
                   {pub.summary && (

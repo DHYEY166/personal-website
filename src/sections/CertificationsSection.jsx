@@ -1,6 +1,6 @@
 import { useTheme } from '../styles/useTheme';
 import { sectionStyle } from '../styles/theme';
-import { certifications } from '../data/certificationsData';
+import { accreditations, certifications } from '../data/certificationsData';
 import ScrollReveal from '../components/ui/ScrollReveal';
 import SectionHeader from '../components/ui/SectionHeader';
 
@@ -15,16 +15,19 @@ export default function CertificationsSection() {
       [...certs].sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0)),
     ]);
 
+  // Industry credentials first (as listed on the resume), then course certificates by year.
+  const groups = [...Object.entries(accreditations), ...yearEntries];
+
   return (
     <section id="certifications" aria-labelledby="certifications-title" style={sectionStyle}>
       <div style={{ borderTop: theme.border.default, paddingTop: 'clamp(40px, 6vw, 64px)' }}>
-        <SectionHeader id="certifications-title" kicker="CREDENTIALS" title="Certifications" />
+        <SectionHeader id="certifications-title" kicker="CREDENTIALS" title="Certifications & Accreditations" />
 
         <ScrollReveal>
           <div style={{ borderTop: `2px solid ${theme.text.primary}` }}>
-            {yearEntries.map(([year, certs]) => (
-              <div key={year} className="cert-group">
-                <h3 style={{ fontSize: 22, color: theme.text.primary, paddingTop: 18 }}>{year}</h3>
+            {groups.map(([group, certs]) => (
+              <div key={group} className="cert-group">
+                <h3 style={{ fontSize: 22, color: theme.text.primary, paddingTop: 18 }}>{group}</h3>
 
                 <ul style={{ listStyle: 'none' }}>
                   {certs.map((cert) => (
@@ -36,16 +39,18 @@ export default function CertificationsSection() {
                         <p style={{ fontSize: 15, color: theme.text.secondary }}>
                           {cert.institution}
                         </p>
-                        <p style={{ fontSize: 14, color: theme.text.muted }}>
-                          {cert.date}
-                          {cert.expires && ` | Expires: ${cert.expires}`}
-                          {cert.badge && (
-                            <>
-                              <span aria-hidden="true"> · </span>
-                              {cert.badge}
-                            </>
-                          )}
-                        </p>
+                        {(cert.date || cert.badge) && (
+                          <p style={{ fontSize: 14, color: theme.text.muted }}>
+                            {cert.date}
+                            {cert.expires && ` | Expires: ${cert.expires}`}
+                            {cert.badge && (
+                              <>
+                                {cert.date && <span aria-hidden="true"> · </span>}
+                                {cert.badge}
+                              </>
+                            )}
+                          </p>
+                        )}
                       </div>
 
                       {cert.hasVerification && cert.verificationLink && (
