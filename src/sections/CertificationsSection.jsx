@@ -43,6 +43,20 @@ export default function CertificationsSection() {
                 <ul style={{ listStyle: 'none' }}>
                   {certs.map((cert) => (
                     <li key={`${cert.title}-${cert.date}`} className="cert-row">
+                      {cert.badgeImage ? (
+                        <img
+                          className="cert-badge"
+                          src={cert.badgeImage}
+                          alt={`${cert.title} badge`}
+                          loading="lazy"
+                          width="56"
+                          height="56"
+                        />
+                      ) : (
+                        // Keeps titles aligned with rows that have a badge.
+                        <span className="cert-badge" aria-hidden="true" />
+                      )}
+
                       <div style={{ minWidth: 0 }}>
                         <h4 style={{ fontFamily: theme.font.sans, fontSize: 17, fontWeight: 600, lineHeight: 1.4, marginBottom: 2 }}>
                           {cert.title}
