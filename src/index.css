@@ -399,11 +399,16 @@ img {
   border-bottom: 1px solid var(--border);
 }
 .cert-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
   gap: 16px;
   padding: 18px 0;
+}
+.cert-badge {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
 }
 .cert-row + .cert-row {
   border-top: 1px solid var(--border);
@@ -411,6 +416,14 @@ img {
 @media (max-width: 700px) {
   .cert-group {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .cert-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 12px;
+  }
+  .cert-badge {
+    width: 44px;
+    height: 44px;
   }
   .cert-row:first-child {
     padding-top: 8px;
